@@ -66,46 +66,102 @@ const EMAILJS_TEMPLATE_ID = 'YOUR_TEMPLATE_ID';  // ← replace
       toggle.setAttribute('aria-expanded', 'false');
     }
   });
-  // ── Carousel ─────────────────────────────────────────────
-  (function initCarousel() {
-    const track    = document.getElementById('carousel-track');
-    if (!track) return;
 
-    const slides   = Array.from(track.querySelectorAll('.carousel__slide'));
-    const dots     = Array.from(document.querySelectorAll('.carousel__dot'));
-    const prevBtn  = document.querySelector('.carousel__btn--prev');
-    const nextBtn  = document.querySelector('.carousel__btn--next');
-    const total    = slides.length;
-    let current    = 0;
-    let autoTimer  = null;
+  function initCarousel({
+    rootId,
+    trackId,
+    dotsId,
+    slideSelector,
+    prevSelector,
+    nextSelector,
+    dotClass,
+    dotActiveClass,
+    dotLabel,
+    thumbSelector,
+    thumbActiveClass,
+    interval = 7000,
+  }) {
+    const carousel = document.getElementById(rootId);
+    const track = document.getElementById(trackId);
+    const dotsWrap = dotsId ? document.getElementById(dotsId) : null;
+    if (!carousel || !track) return;
+
+    const slides = Array.from(track.querySelectorAll(slideSelector));
+    const prevBtn = carousel.querySelector(prevSelector);
+    const nextBtn = carousel.querySelector(nextSelector);
+    const thumbs = thumbSelector ? Array.from(carousel.querySelectorAll(thumbSelector)) : [];
+    const total = slides.length;
+    let current = 0;
+    let autoTimer = null;
+
+    if (total === 0) return;
+
+    slides.forEach((slide, index) => {
+      slide.setAttribute('aria-label', `${index + 1} of ${total}`);
+    });
+
+    const dots = dotsWrap ? slides.map((_, index) => {
+      const dot = document.createElement('button');
+      dot.className = dotClass;
+      dot.type = 'button';
+      dot.setAttribute('role', 'tab');
+      dot.setAttribute('aria-selected', 'false');
+      dot.setAttribute('aria-label', `${dotLabel} ${index + 1}`);
+      dot.dataset.index = String(index);
+      dotsWrap.appendChild(dot);
+      return dot;
+    }) : [];
 
     function goTo(index, wrap = true) {
       if (wrap) {
         index = ((index % total) + total) % total;
-      } else {
-        if (index < 0 || index >= total) return;
+      } else if (index < 0 || index >= total) {
+        return;
       }
+
       current = index;
       track.style.transform = `translateX(-${current * 100}%)`;
 
-      dots.forEach((dot, i) => {
-        const active = i === current;
-        dot.classList.toggle('carousel__dot--active', active);
+      dots.forEach((dot, dotIndex) => {
+        const active = dotIndex === current;
+        dot.classList.toggle(dotActiveClass, active);
         dot.setAttribute('aria-selected', String(active));
+      });
+
+      thumbs.forEach((thumb, thumbIndex) => {
+        const active = thumbIndex === current;
+        if (thumbActiveClass) {
+          thumb.classList.toggle(thumbActiveClass, active);
+        }
+        thumb.setAttribute('aria-current', active ? 'true' : 'false');
       });
     }
 
     function startAuto() {
       stopAuto();
-      autoTimer = setInterval(() => goTo(current + 1), 5000);
+      autoTimer = setInterval(() => goTo(current + 1), interval);
     }
 
     function stopAuto() {
-      if (autoTimer) { clearInterval(autoTimer); autoTimer = null; }
+      if (autoTimer) {
+        clearInterval(autoTimer);
+        autoTimer = null;
+      }
     }
 
-    prevBtn.addEventListener('click', () => { goTo(current - 1); startAuto(); });
-    nextBtn.addEventListener('click', () => { goTo(current + 1); startAuto(); });
+    if (prevBtn) {
+      prevBtn.addEventListener('click', () => {
+        goTo(current - 1);
+        startAuto();
+      });
+    }
+
+    if (nextBtn) {
+      nextBtn.addEventListener('click', () => {
+        goTo(current + 1);
+        startAuto();
+      });
+    }
 
     dots.forEach(dot => {
       dot.addEventListener('click', () => {
@@ -114,18 +170,38 @@ const EMAILJS_TEMPLATE_ID = 'YOUR_TEMPLATE_ID';  // ← replace
       });
     });
 
-    // Keyboard navigation (left / right arrows) when carousel is focused
-    track.closest('.carousel').addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowLeft')  { goTo(current - 1); startAuto(); }
-      if (e.key === 'ArrowRight') { goTo(current + 1); startAuto(); }
+    thumbs.forEach((thumb, index) => {
+      thumb.addEventListener('click', () => {
+        goTo(index, false);
+        startAuto();
+      });
     });
 
-    // Touch / swipe support
+    carousel.addEventListener('mouseenter', stopAuto);
+    carousel.addEventListener('mouseleave', startAuto);
+    carousel.addEventListener('focusin', stopAuto);
+    carousel.addEventListener('focusout', (e) => {
+      if (!carousel.contains(e.relatedTarget)) {
+        startAuto();
+      }
+    });
+
+    carousel.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') {
+        goTo(current - 1);
+        startAuto();
+      }
+      if (e.key === 'ArrowRight') {
+        goTo(current + 1);
+        startAuto();
+      }
+    });
+
     let touchStartX = 0;
-    const carousel = track.closest('.carousel');
     carousel.addEventListener('touchstart', (e) => {
       touchStartX = e.changedTouches[0].clientX;
     }, { passive: true });
+
     carousel.addEventListener('touchend', (e) => {
       const delta = touchStartX - e.changedTouches[0].clientX;
       if (Math.abs(delta) > 40) {
@@ -134,9 +210,50 @@ const EMAILJS_TEMPLATE_ID = 'YOUR_TEMPLATE_ID';  // ← replace
       }
     }, { passive: true });
 
+    goTo(0, false);
     startAuto();
-  })();
+  }
 
+  initCarousel({
+    rootId: 'hero-carousel',
+    trackId: 'hero-carousel-track',
+    dotsId: 'hero-carousel-dots',
+    slideSelector: '.hero-carousel__slide',
+    prevSelector: '.hero-carousel__btn--prev',
+    nextSelector: '.hero-carousel__btn--next',
+    dotClass: 'hero-carousel__dot',
+    dotActiveClass: 'hero-carousel__dot--active',
+    dotLabel: 'Featured photo',
+    interval: 7000,
+  });
+
+  initCarousel({
+    rootId: 'gallery-showcase',
+    trackId: 'gallery-carousel-track',
+    dotsId: null,
+    slideSelector: '.gallery-carousel__slide',
+    prevSelector: '.gallery-carousel__btn--prev',
+    nextSelector: '.gallery-carousel__btn--next',
+    dotClass: 'gallery-carousel__dot',
+    dotActiveClass: 'gallery-carousel__dot--active',
+    dotLabel: 'Project photo',
+    thumbSelector: '.gallery-thumb',
+    thumbActiveClass: 'gallery-thumb--active',
+    interval: 6500,
+  });
+
+  initCarousel({
+    rootId: 'process-carousel',
+    trackId: 'process-carousel-track',
+    dotsId: 'process-carousel-dots',
+    slideSelector: '.gallery-process-carousel__slide',
+    prevSelector: '.gallery-process-carousel__btn--prev',
+    nextSelector: '.gallery-process-carousel__btn--next',
+    dotClass: 'gallery-carousel__dot',
+    dotActiveClass: 'gallery-carousel__dot--active',
+    dotLabel: 'Process step',
+    interval: 3000,
+  });
 
   const form      = document.getElementById('contact-form');
   const submitBtn = document.getElementById('submit-btn');

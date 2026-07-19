@@ -4,22 +4,22 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Parkhurst Flooring | Ashland City, TN</title>
-  <meta name="description" content="Expert flooring installation in Ashland City, TN. Hardwood, laminate, carpet, and tile for Tennessee homes and businesses. Request a free quote today.">
+  <meta name="description" content="Parkhurst Flooring refinishes old floors, removes and replaces worn flooring, and installs hardwood and Luxury Vinyl Plank (LVP) in Ashland City, TN.">
   <!-- iOS/Android status bar matches the dark header/footer -->
   <meta name="theme-color" content="#3E2318">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Lato:wght@300;400;700&family=Libre+Caslon+Text:wght@400;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="css/styles.css?v=3">
+  <link rel="stylesheet" href="css/styles.css?v=4">
 </head>
 <body>
 
   <!-- ========== HEADER / NAV ========== -->
   <header class="site-header" id="site-header">
     <nav class="nav container" aria-label="Main navigation">
-      <a href="#home" class="nav__logo">Parkhurst Flooring</a>
+      <a href="#home" class="nav__logo"><span class="brand__initial">P</span>arkhurst <span class="brand__initial">F</span>looring</a>
 
       <button class="nav__toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-links">
         <span class="hamburger" aria-hidden="true"></span>
@@ -29,7 +29,7 @@
         <li><a href="#home"     class="nav__link">Home</a></li>
         <li><a href="#services" class="nav__link">Services</a></li>
         <li><a href="#gallery"  class="nav__link">Gallery</a></li>
-        <li><a href="#contact"  class="nav__link nav__link--cta">Get a Quote</a></li>
+        <li><a href="#contact"  class="nav__link nav__link--cta">Get an Estimate</a></li>
       </ul>
     </nav>
   </header>
@@ -40,11 +40,91 @@
     <section id="home" class="hero" aria-label="Welcome to Parkhurst Flooring">
       <div class="hero__overlay" aria-hidden="true"></div>
       <div class="container">
-        <div class="hero__content">
-          <p class="hero__eyebrow">Ashland City, Tennessee</p>
-          <h1 class="hero__title">Beautiful Floors,<br>Built to Last</h1>
-          <p class="hero__subtitle">Expert hardwood, laminate, carpet, and tile installation for Tennessee homes. Crafted by a local team you can trust.</p>
-          <a href="#contact" class="btn btn--primary">Request a Free Quote</a>
+        <div class="hero__layout">
+          <div class="hero__content">
+            <p class="hero__eyebrow">Ashland City, Tennessee</p>
+            <h1 class="hero__title">Quality Workmanship<br>is Our Priority</h1>
+            <p class="hero__subtitle">We refinish old floors and make them look new. We remove and replace old flooring. We welcome new projects.</p>
+            <a href="#contact" class="btn btn--primary">Get Your Free Estimate</a>
+          </div>
+
+          <div class="hero__photos hero-carousel" id="hero-carousel" role="region" aria-label="Featured flooring photos" aria-roledescription="carousel">
+            <div class="hero-carousel__viewport">
+              <div class="hero-carousel__track" id="hero-carousel-track">
+                <figure class="hero-carousel__slide hero-carousel__slide--comparison" role="group" aria-roledescription="slide">
+                  <div class="hero-carousel__comparison">
+                   <figure class="hero-carousel__panel">
+                     <span class="hero-carousel__label">Before</span>
+                     <img src="pics/fam before.jpg"
+                          alt="Family room with carpet before it is replaced with Luxury Vinyl Plank flooring"
+                          loading="eager">
+                   </figure>
+                   <figure class="hero-carousel__panel">
+                     <span class="hero-carousel__label hero-carousel__label--after">After</span>
+                     <img src="pics/fam after.jpg"
+                          alt="Family room after carpet replacement with finished Luxury Vinyl Plank flooring"
+                          loading="eager">
+                   </figure>
+                  </div>
+                  <figcaption class="hero-carousel__caption">Family room carpet replaced with brighter, cleaner LVP.</figcaption>
+                </figure>
+
+                <figure class="hero-carousel__slide hero-carousel__slide--comparison" role="group" aria-roledescription="slide">
+                  <div class="hero-carousel__comparison">
+                   <figure class="hero-carousel__panel">
+                     <span class="hero-carousel__label">Before</span>
+                     <img class="hero-carousel__image--right-focus" src="pics/hall before.jpg"
+                          alt="Hallway with existing carpet before it is replaced with Luxury Vinyl Plank flooring"
+                          loading="lazy">
+                   </figure>
+                   <figure class="hero-carousel__panel">
+                     <span class="hero-carousel__label hero-carousel__label--after">After</span>
+                     <img src="pics/hall after.jpg"
+                          alt="Hallway after carpet replacement with finished Luxury Vinyl Plank flooring"
+                          loading="lazy">
+                   </figure>
+                  </div>
+                  <figcaption class="hero-carousel__caption">Hallway before and after with updated LVP flooring.</figcaption>
+                </figure>
+
+                <figure class="hero-carousel__slide" role="group" aria-roledescription="slide">
+                  <div class="hero-carousel__single">
+                   <img src="pics/IMG_3181.JPG"
+                        alt="Freshly installed light hardwood flooring in a living room with stone fireplace and wood beam ceiling"
+                        loading="lazy">
+                  </div>
+                  <figcaption class="hero-carousel__caption">Finished hardwood installation.</figcaption>
+                </figure>
+
+                <figure class="hero-carousel__slide" role="group" aria-roledescription="slide">
+                  <div class="hero-carousel__single">
+                   <img src="pics/IMG_0476.jpg"
+                        alt="Custom herringbone oak parquet flooring with dark walnut border inlay in a home hallway"
+                        loading="lazy">
+                  </div>
+                  <figcaption class="hero-carousel__caption">Custom herringbone detail.</figcaption>
+                </figure>
+
+                <figure class="hero-carousel__slide" role="group" aria-roledescription="slide">
+                  <div class="hero-carousel__single">
+                   <img src="pics/IMG_3174.JPG"
+                        alt="Finished room with rustic wood flooring beside exposed brick walls"
+                        loading="lazy">
+                  </div>
+                  <figcaption class="hero-carousel__caption">Warm finished spaces.</figcaption>
+                </figure>
+              </div>
+            </div>
+
+            <button class="hero-carousel__btn hero-carousel__btn--prev" type="button" aria-label="Previous featured photo">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+            <button class="hero-carousel__btn hero-carousel__btn--next" type="button" aria-label="Next featured photo">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+
+            <div class="hero-carousel__dots" id="hero-carousel-dots" role="tablist" aria-label="Select featured photo"></div>
+          </div>
         </div>
       </div>
 
@@ -62,7 +142,7 @@
       <div class="container">
         <div class="section-header">
           <h2 class="section-title">Our Services</h2>
-          <p class="section-subtitle">Quality materials and expert installation for every room in your home.</p>
+          <p class="section-subtitle">Straightforward flooring help for refinishing, replacement, and new installation projects.</p>
         </div>
 
         <div class="services__grid">
@@ -76,7 +156,7 @@
               </svg>
             </div>
             <h3 class="service-card__title">Hardwood</h3>
-            <p class="service-card__text">Timeless beauty and lasting durability. We install solid and engineered hardwood in a variety of species, finishes, and patterns — including custom herringbone and parquet inlay.</p>
+            <p class="service-card__text">We install solid and engineered hardwood with the detail and durability you want in a long-lasting floor.</p>
           </article>
 
           <article class="service-card">
@@ -88,8 +168,8 @@
                 <rect x="26" y="26" width="18" height="18" rx="2" fill="currentColor"/>
               </svg>
             </div>
-            <h3 class="service-card__title">Laminate</h3>
-            <p class="service-card__text">The look of hardwood with added resilience. Our laminate options deliver stunning aesthetics and everyday toughness at a budget-friendly price point — perfect for busy households.</p>
+            <h3 class="service-card__title">Luxury Vinyl Plank (LVP)</h3>
+            <p class="service-card__text">LVP is a durable, low-maintenance option that gives old rooms a cleaner, more updated look, especially when replacing worn carpet.</p>
           </article>
 
           <article class="service-card">
@@ -101,8 +181,8 @@
                 <path d="M14 36 Q24 24 34 36" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" opacity=".4"/>
               </svg>
             </div>
-            <h3 class="service-card__title">Carpet</h3>
-            <p class="service-card__text">Warm, comfortable, and quiet underfoot. We carry a wide selection of residential carpet styles and textures to suit any bedroom, living area, or staircase.</p>
+            <h3 class="service-card__title">Floor Refinishing</h3>
+            <p class="service-card__text">We refinish old floors and make them look new again, bringing back the character of the wood with a fresh, clean finish.</p>
           </article>
 
           <article class="service-card">
@@ -113,88 +193,184 @@
                 <path d="M14 24 L24 14 L34 24 L24 34 Z" fill="currentColor" opacity=".55"/>
               </svg>
             </div>
-            <h3 class="service-card__title">Tile</h3>
-            <p class="service-card__text">From classic ceramic to natural stone, our tile installations are precise, water-resistant, and built to perform in kitchens, bathrooms, and entryways.</p>
+            <h3 class="service-card__title">Removal &amp; Replacement</h3>
+            <p class="service-card__text">We remove old flooring and replace it with the right new surface for the space, whether you are updating one room or starting a new project.</p>
           </article>
         </div>
+
       </div>
     </section>
 
     <!-- ========== GALLERY ========== -->
-    <section id="gallery" class="gallery section section--alt">
+    <section id="gallery" class="gallery section">
       <div class="container">
-        <div class="section-header">
-          <h2 class="section-title">Our Work</h2>
-          <p class="section-subtitle">A look at some of the spaces we've transformed across Tennessee.</p>
-        </div>
-
-        <div class="carousel" role="region" aria-label="Project photo gallery" aria-roledescription="carousel">
-
-          <div class="carousel__track-wrapper">
-            <div class="carousel__track" id="carousel-track">
-
-              <figure class="carousel__slide" role="group" aria-roledescription="slide" aria-label="1 of 7">
-                <img src="pics/IMG_3181.JPG"
-                     alt="Freshly installed light hardwood flooring in a living room with stone fireplace and wood beam ceiling"
-                     loading="eager">
-              </figure>
-
-              <figure class="carousel__slide" role="group" aria-roledescription="slide" aria-label="2 of 7">
-                <img src="pics/IMG_0476.jpg"
-                     alt="Custom herringbone oak parquet flooring with dark walnut border inlay in a home hallway"
-                     loading="lazy">
-              </figure>
-
-              <figure class="carousel__slide" role="group" aria-roledescription="slide" aria-label="3 of 7">
-                <img src="pics/IMG_0478.jpg"
-                     alt="Herringbone parquet hardwood flooring extending through a hallway, viewed from above"
-                     loading="lazy">
-              </figure>
-
-              <figure class="carousel__slide" role="group" aria-roledescription="slide" aria-label="4 of 7">
-                <img src="pics/IMG_3176.JPG"
-                     alt="Reclaimed barnwood plank flooring with natural variation beside exposed brick walls"
-                     loading="lazy">
-              </figure>
-
-              <figure class="carousel__slide" role="group" aria-roledescription="slide" aria-label="5 of 7">
-                <img src="pics/IMG_3174.JPG"
-                     alt="Rustic reclaimed wood flooring in a barn-style renovation with spiral staircase and exposed brick"
-                     loading="lazy">
-              </figure>
-
-              <figure class="carousel__slide" role="group" aria-roledescription="slide" aria-label="6 of 7">
-                <img src="pics/IMG_3175.JPG"
-                     alt="Upper loft level with reclaimed hardwood flooring during a barn renovation project"
-                     loading="lazy">
-              </figure>
-
-              <figure class="carousel__slide" role="group" aria-roledescription="slide" aria-label="7 of 7">
-                <img src="pics/IMG_2860.jpg"
-                     alt="Expansive dark herringbone hardwood flooring in a bright home entryway with french doors"
-                     loading="lazy">
-              </figure>
-
+        <div class="gallery__stack">
+          <section class="gallery__block gallery-story gallery-story--process gallery__block--compact" aria-labelledby="progress-heading">
+            <div class="gallery__copy gallery__copy--process">
+              <h3 id="progress-heading" class="gallery__block-title">We take pride in our process.</h3>
+              <p class="gallery__block-copy">With decades of experience, we're ready to turn your plans into reality.</p>
             </div>
-          </div>
 
-          <button class="carousel__btn carousel__btn--prev" aria-label="Previous photo">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
-          </button>
-          <button class="carousel__btn carousel__btn--next" aria-label="Next photo">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
-          </button>
+            <div class="gallery__visual gallery__visual--process">
+              <div class="gallery-process-carousel" id="process-carousel" role="region" aria-label="Flooring installation process" aria-roledescription="carousel">
+                <div class="gallery-process-carousel__viewport">
+                  <div class="gallery-process-carousel__track" id="process-carousel-track">
+                    <figure class="gallery-process-carousel__slide" role="group" aria-roledescription="slide">
+                      <span class="gallery-process__marker">1</span>
+                      <img src="pics/herringbone1.jpg"
+                           alt="Herringbone flooring installation in progress, step 1 of 3"
+                           loading="lazy">
+                    </figure>
 
-          <div class="carousel__dots" role="tablist" aria-label="Select photo">
-            <button class="carousel__dot carousel__dot--active" role="tab" aria-selected="true"  aria-label="Photo 1" data-index="0"></button>
-            <button class="carousel__dot" role="tab" aria-selected="false" aria-label="Photo 2" data-index="1"></button>
-            <button class="carousel__dot" role="tab" aria-selected="false" aria-label="Photo 3" data-index="2"></button>
-            <button class="carousel__dot" role="tab" aria-selected="false" aria-label="Photo 4" data-index="3"></button>
-            <button class="carousel__dot" role="tab" aria-selected="false" aria-label="Photo 5" data-index="4"></button>
-            <button class="carousel__dot" role="tab" aria-selected="false" aria-label="Photo 6" data-index="5"></button>
-            <button class="carousel__dot" role="tab" aria-selected="false" aria-label="Photo 7" data-index="6"></button>
-          </div>
+                    <figure class="gallery-process-carousel__slide" role="group" aria-roledescription="slide">
+                      <span class="gallery-process__marker">2</span>
+                      <img src="pics/herringbone2.jpg"
+                           alt="Herringbone flooring installation in progress, step 2 of 3"
+                           loading="lazy">
+                    </figure>
 
+                    <figure class="gallery-process-carousel__slide" role="group" aria-roledescription="slide">
+                      <span class="gallery-process__marker">3</span>
+                      <img src="pics/herringbone3.jpg"
+                           alt="Completed herringbone flooring installation, step 3 of 3"
+                           loading="lazy">
+                    </figure>
+                  </div>
+                </div>
+
+                <div class="gallery-carousel__dots" id="process-carousel-dots" role="tablist" aria-label="Select a process step"></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="gallery__block gallery-story gallery-story--results gallery__block--feature" aria-labelledby="gallery-showcase-heading">
+            <div class="gallery__copy">
+              <h3 id="gallery-showcase-heading" class="gallery__block-title">We deliver reliable, beautiful results.</h3>
+              <p class="gallery__block-copy">The finished floor will look right in the room, feel solid underfoot, and hold up well over time.</p>
+            </div>
+
+            <div class="gallery__visual">
+              <div class="gallery-showcase" id="gallery-showcase">
+              <div class="gallery-carousel" role="region" aria-label="Featured project photos" aria-roledescription="carousel">
+                <div class="gallery-carousel__viewport">
+                  <div class="gallery-carousel__track" id="gallery-carousel-track">
+                    <figure class="gallery-carousel__slide" role="group" aria-roledescription="slide">
+                      <img src="pics/IMG_0478.jpg"
+                           alt="Herringbone parquet hardwood flooring extending through a hallway, viewed from above"
+                           loading="lazy">
+                      <figcaption class="gallery-carousel__caption">Pattern work done with care and precision.</figcaption>
+                    </figure>
+
+                    <figure class="gallery-carousel__slide" role="group" aria-roledescription="slide">
+                      <img src="pics/inset1.jpg"
+                           alt="Finished flooring example in a completed interior space"
+                           loading="lazy">
+                      <figcaption class="gallery-carousel__caption">A finished space that feels clean and complete.</figcaption>
+                    </figure>
+
+                    <figure class="gallery-carousel__slide" role="group" aria-roledescription="slide">
+                      <img src="pics/inset2.jpg"
+                           alt="Finished flooring example in a room with newly installed floors"
+                           loading="lazy">
+                      <figcaption class="gallery-carousel__caption">Small details that sharpen the final result.</figcaption>
+                    </figure>
+
+                    <figure class="gallery-carousel__slide" role="group" aria-roledescription="slide">
+                      <img src="pics/inset3.jpg"
+                           alt="Finished flooring example showing a completed room"
+                           loading="lazy">
+                      <figcaption class="gallery-carousel__caption">Work that helps the whole room feel finished.</figcaption>
+                    </figure>
+
+                    <figure class="gallery-carousel__slide" role="group" aria-roledescription="slide">
+                      <img src="pics/inset4.jpg"
+                           alt="Finished flooring example with a completed installation"
+                           loading="lazy">
+                      <figcaption class="gallery-carousel__caption">A clean finish that fits the room well.</figcaption>
+                    </figure>
+
+                    <figure class="gallery-carousel__slide" role="group" aria-roledescription="slide">
+                      <img src="pics/hall after.jpg"
+                           alt="Hallway after carpet replacement with finished Luxury Vinyl Plank flooring"
+                           loading="lazy">
+                      <figcaption class="gallery-carousel__caption">A hallway that feels cleaner, brighter, and better finished.</figcaption>
+                    </figure>
+
+                    <figure class="gallery-carousel__slide" role="group" aria-roledescription="slide">
+                      <img src="pics/fam after.jpg"
+                           alt="Family room after carpet replacement with finished Luxury Vinyl Plank flooring"
+                           loading="lazy">
+                      <figcaption class="gallery-carousel__caption">A family room update built for everyday use and a cleaner look.</figcaption>
+                    </figure>
+
+                    <figure class="gallery-carousel__slide" role="group" aria-roledescription="slide">
+                      <img src="pics/IMG_2860.jpg"
+                           alt="Dark herringbone hardwood flooring in a bright home entryway with French doors"
+                           loading="lazy">
+                      <figcaption class="gallery-carousel__caption">A bold floor, finished with care from edge to edge.</figcaption>
+                    </figure>
+
+                    <figure class="gallery-carousel__slide" role="group" aria-roledescription="slide">
+                      <img src="pics/IMG_3175.JPG"
+                           alt="Upper loft level with finished hardwood flooring during a barn renovation project"
+                           loading="lazy">
+                      <figcaption class="gallery-carousel__caption">The same care carries through every level and transition.</figcaption>
+                    </figure>
+
+                    <figure class="gallery-carousel__slide" role="group" aria-roledescription="slide">
+                      <img src="pics/IMG_3176.JPG"
+                           alt="Reclaimed plank flooring with natural variation beside exposed brick walls"
+                           loading="lazy">
+                      <figcaption class="gallery-carousel__caption">Natural character, finished in a clean and balanced way.</figcaption>
+                    </figure>
+                  </div>
+                </div>
+
+                <div class="gallery-carousel__controls">
+                  <button class="gallery-carousel__btn gallery-carousel__btn--prev" type="button" aria-label="Previous project photo">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+                  </button>
+                  <button class="gallery-carousel__btn gallery-carousel__btn--next" type="button" aria-label="Next project photo">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+                  </button>
+                </div>
+              </div>
+
+              <div class="gallery-thumbs" role="tablist" aria-label="Choose a project photo">
+                <button class="gallery-thumb" type="button" data-index="0" aria-label="Show project photo 1">
+                  <img src="pics/IMG_0478.jpg" alt="" loading="lazy">
+                </button>
+                <button class="gallery-thumb" type="button" data-index="1" aria-label="Show project photo 2">
+                  <img src="pics/inset1.jpg" alt="" loading="lazy">
+                </button>
+                <button class="gallery-thumb" type="button" data-index="2" aria-label="Show project photo 3">
+                  <img src="pics/inset2.jpg" alt="" loading="lazy">
+                </button>
+                <button class="gallery-thumb" type="button" data-index="3" aria-label="Show project photo 4">
+                  <img src="pics/inset3.jpg" alt="" loading="lazy">
+                </button>
+                <button class="gallery-thumb" type="button" data-index="4" aria-label="Show project photo 5">
+                  <img src="pics/inset4.jpg" alt="" loading="lazy">
+                </button>
+                <button class="gallery-thumb" type="button" data-index="5" aria-label="Show project photo 6">
+                  <img src="pics/hall after.jpg" alt="" loading="lazy">
+                </button>
+                <button class="gallery-thumb" type="button" data-index="6" aria-label="Show project photo 7">
+                  <img src="pics/fam after.jpg" alt="" loading="lazy">
+                </button>
+                <button class="gallery-thumb" type="button" data-index="7" aria-label="Show project photo 8">
+                  <img src="pics/IMG_2860.jpg" alt="" loading="lazy">
+                </button>
+                <button class="gallery-thumb" type="button" data-index="8" aria-label="Show project photo 9">
+                  <img src="pics/IMG_3175.JPG" alt="" loading="lazy">
+                </button>
+                <button class="gallery-thumb" type="button" data-index="9" aria-label="Show project photo 10">
+                  <img src="pics/IMG_3176.JPG" alt="" loading="lazy">
+                </button>
+              </div>
+              </div>
+            </div>
+          </section>
         </div>
       </div>
     </section>
@@ -205,7 +381,7 @@
 
         <div class="contact__info">
           <h2 class="section-title">Get in Touch</h2>
-          <p class="contact__intro">Ready to upgrade your floors? Fill out the form and we'll reach out to discuss your project — no pressure, no obligation.</p>
+          <p class="contact__intro">If you have an old floor to refinish, flooring to replace, or a new project to start, fill out the form and we will reach out.</p>
 
           <address class="contact__address">
             <p>
@@ -282,8 +458,8 @@
 
       <!-- Col 1: Brand -->
       <div class="footer__col footer__col--brand">
-        <p class="footer__logo">Parkhurst Flooring</p>
-        <p class="footer__tagline">Quality floors installed with care, right here in Middle Tennessee.</p>
+        <p class="footer__logo"><span class="brand__initial">P</span>arkhurst <span class="brand__initial">F</span>looring</p>
+        <p class="footer__tagline">Quality Workmanship is Our Priority.</p>
         <address class="footer__address">
           3119 Bell St.<br>
           Ashland City, TN 37015
@@ -319,7 +495,7 @@
           <li><a href="#home">Home</a></li>
           <li><a href="#services">Services</a></li>
           <li><a href="#gallery">Gallery</a></li>
-          <li><a href="#contact">Request a Quote</a></li>
+          <li><a href="#contact">Get an estimate</a></li>
         </ul>
       </div>
 
