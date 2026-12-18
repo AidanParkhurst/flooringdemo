@@ -1,31 +1,5 @@
-/* ============================================================
- *  EMAILJS CONFIGURATION
- *  --------------------------------------------------------
- *  Replace the three placeholder values below with your own
- *  credentials from https://www.emailjs.com/
- *
- *  Step-by-step:
- *    1. Create a free EmailJS account at emailjs.com
- *    2. Add an Email Service (e.g. Gmail) ──► copy the Service ID
- *    3. Create an Email Template           ──► copy the Template ID
- *       Suggested template variables to use in your template body:
- *         {{from_name}}   – sender's full name
- *         {{phone}}       – sender's phone number
- *         {{reply_to}}    – sender's email address
- *         {{contact_pref}}– preferred contact method
- *         {{message}}     – project description
- *    4. Account → API Keys               ──► copy the Public Key
- * ============================================================ */
-const EMAILJS_PUBLIC_KEY  = 'YOUR_PUBLIC_KEY';   // ← replace
-const EMAILJS_SERVICE_ID  = 'YOUR_SERVICE_ID';   // ← replace
-const EMAILJS_TEMPLATE_ID = 'YOUR_TEMPLATE_ID';  // ← replace
-
-
 (function () {
   'use strict';
-
-  // Initialise EmailJS with your public key
-  emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
 
   // ── Dynamic copyright year ──────────────────────────────
   const yearEl = document.getElementById('year');
@@ -260,6 +234,7 @@ const EMAILJS_TEMPLATE_ID = 'YOUR_TEMPLATE_ID';  // ← replace
   const statusEl  = document.getElementById('form-status');
 
   if (!form) return;
+  form.noValidate = true;
 
   // Helper: mark a field as invalid with a message
   function setError(input, message) {
@@ -326,6 +301,7 @@ const EMAILJS_TEMPLATE_ID = 'YOUR_TEMPLATE_ID';  // ← replace
   // Form submission handler
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
+    if (submitBtn.disabled) return;
 
     // Reset status banner
     statusEl.textContent = '';
@@ -337,29 +313,35 @@ const EMAILJS_TEMPLATE_ID = 'YOUR_TEMPLATE_ID';  // ← replace
     submitBtn.disabled = true;
     submitBtn.classList.add('btn--loading');
 
-    /*
-     * Template parameters — these keys must match the variable names
-     * in your EmailJS email template (e.g. {{from_name}}, {{phone}} …)
-     */
-    const templateParams = {
-      from_name:    form.elements['name'].value.trim(),
-      phone:        form.elements['phone'].value.trim()        || 'Not provided',
-      reply_to:     form.elements['email'].value.trim()        || 'Not provided',
-      contact_pref: form.elements['contact_pref'].value,
-      message:      form.elements['message'].value.trim(),
-    };
+    // FormSubmit needs a one-time confirmation from the destination inbox.
+    const payload = Object.fromEntries(new FormData(form));
+    for (const key of ['name', 'phone', 'email', 'message']) {
+      payload[key] = payload[key].trim();
+    }
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 20000);
 
     try {
-      await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, templateParams);
+      const response = await fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(payload),
+        signal: controller.signal,
+      });
+      const result = await response.json();
+      if (!response.ok || (result.success !== true && result.success !== 'true')) {
+        throw new Error('Form service did not accept the message.');
+      }
 
       statusEl.textContent = '✓ Message sent! We\'ll be in touch with you soon.';
       statusEl.classList.add('success');
       form.reset();
     } catch (err) {
-      console.error('EmailJS error:', err);
-      statusEl.textContent = 'Something went wrong. Please try again, or contact us directly.';
+      console.error('Contact form submission failed:', err);
+      statusEl.textContent = 'We could not confirm your message was sent. Please try again, or email parkhurstfloors@gmail.com. Your details are still here.';
       statusEl.classList.add('error');
     } finally {
+      clearTimeout(timeout);
       submitBtn.disabled = false;
       submitBtn.classList.remove('btn--loading');
     }
